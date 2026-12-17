@@ -18,7 +18,8 @@
   --accent-amber-soft: #fff8c5;
   --accent-amber-border: rgba(154, 103, 0, 0.35);
   --focus-ring: #0969da;
-  --shadow-card: 0 12px 32px rgba(31, 35, 40, 0.08), 0 2px 6px rgba(31, 35, 40, 0.04);
+  --shadow-card:
+    0 12px 32px rgba(31, 35, 40, 0.08), 0 2px 6px rgba(31, 35, 40, 0.04);
   --radius-xl: 20px;
   --radius-md: 12px;
   --radius-pill: 999px;
@@ -33,14 +34,31 @@
 body {
   margin: 0;
   min-height: 100dvh;
-  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    var(--font-sans),
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(9, 105, 218, 0.06), transparent 42%),
-    radial-gradient(circle at 85% 85%, rgba(26, 127, 55, 0.06), transparent 42%),
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(9, 105, 218, 0.06),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(26, 127, 55, 0.06),
+      transparent 42%
+    ),
     radial-gradient(rgba(31, 35, 40, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-size:
+    100% 100%,
+    100% 100%,
+    24px 24px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -292,7 +310,9 @@ button {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .confetti-toggle:hover {

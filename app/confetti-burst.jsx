@@ -161,11 +161,7 @@ export default function ConfettiBurst() {
         />
       ) : null}
 
-      <button
-        type="button"
-        className="confetti-toggle"
-        onClick={handleToggle}
-      >
+      <button type="button" className="confetti-toggle" onClick={handleToggle}>
         {isRunning ? 'Parar confetes' : 'Soltar confetes novamente'}
       </button>
 
