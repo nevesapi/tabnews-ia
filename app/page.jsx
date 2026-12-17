@@ -100,6 +100,10 @@ function MetricValueSkeleton() {
 }
 
 export default function HomePage() {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Home quebrada de propósito para testar o CI');
+  }
+
   return (
     <div className="construction-shell">
       <main className="construction-card">
