@@ -1,6 +1,9 @@
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import net from 'node:net';
+import path from 'node:path';
+import { parseEnv } from 'node:util';
 
 const HOST = '127.0.0.1';
 const READY_TIMEOUT_MS = 30_000;
@@ -119,6 +122,16 @@ async function waitForServerReady(child, port, getOutput) {
   );
 }
 
+function loadDevelopmentEnvDefaults() {
+  const envFilePath = path.join(process.cwd(), '.env.development');
+
+  if (!fs.existsSync(envFilePath)) {
+    return {};
+  }
+
+  return parseEnv(fs.readFileSync(envFilePath, 'utf8'));
+}
+
 export default async function setup(project) {
   const port = await getAvailablePort();
   const nextBin = require.resolve('next/dist/bin/next');
@@ -129,7 +142,11 @@ export default async function setup(project) {
     [nextBin, 'start', '-H', HOST, '-p', String(port)],
     {
       cwd: process.cwd(),
-      env: { ...process.env, NODE_ENV: 'production' },
+      env: {
+        ...loadDevelopmentEnvDefaults(),
+        ...process.env,
+        NODE_ENV: 'production',
+      },
       stdio: ['ignore', 'pipe', 'pipe'],
       detached: process.platform !== 'win32',
     },
